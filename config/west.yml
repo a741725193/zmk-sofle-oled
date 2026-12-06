@@ -10,8 +10,6 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: mctechnology17
       url-base: https://github.com/mctechnology17
-    - name: eyelash
-      url-base: https://github.com/a741725193
 
   projects:
     - name: zmk
@@ -51,11 +49,10 @@ manifest:
     - name: zmk-module-settings-rpc
     - name: zmk-module-runtime-input-processor
 
-    # ---- OLED / board support ----
+    # ---- OLED support (LVGL 9 / ZMK 4.x branch) ----
     - name: zmk-nice-oled
       remote: mctechnology17
-    - name: zmk-board-eyelash
-      remote: eyelash
+      revision: zmk-v0.4
 
     # ---- DYA Studio: runtime combos / macros / tap dance ----
     # These modules import zmk-feature-custom-settings themselves.
