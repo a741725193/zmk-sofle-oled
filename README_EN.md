@@ -1,3 +1,26 @@
+# Debounce Adjustment
+
+**Last updated: 2026/12/18**
+
+The default debounce value is **6 ms** and can be adjusted from **1 to 20 ms**. **A smaller value lowers key response latency, but places higher demands on the mechanical performance of the switches**: noisy or slow switches may chatter, double-type or miss presses at very low values, in which case the debounce time should be increased; with good switches you can try 1–3 ms. The value is persisted across reboots and synced to both halves.
+
+- **With keys**: hold layer 1 (the `&mo 1` key on the bottom row of the left half, left of `SPACE` in the default layout), then use the default-layer `Ctrl` position for `Debounce -` (1 ms down) and the default-layer `Win` position for `Debounce +` (1 ms up). Values clamp at 1 ms and 20 ms. `Debounce -` and `Debounce +` also appear under the Misc category in DYA Studio's keymap editor.
+- **With DYA Studio**: connect, open Settings → expand **Advanced Settings** → expand the `debounce` section and edit `ms` (1–20 ms), then click Save in that section. Both Central and Peripheral sources are listed, and the saved value survives reboots. If `debounce` is missing, make sure the firmware includes the registered `debounce` custom subsystem and press Reload in Advanced Settings.
+- **Notes**: key presses and edits to the Central source are automatically relayed to the right half. Editing only the Peripheral source changes the right half alone and will be overwritten by the next key press or Central-source edit. After flashing firmware with the new behaviors, re-check your keymap in Studio once if you had previously saved a Studio keymap.
+
+> If your  sofle was updated before 2026/6/22, please update to the latest firmware.
+>
+
+## Contact Me
+
+For 3D printed model files or any issues and malfunctions with the keyboard, please contact [380465425@qq.com](mailto:380465425@qq.com)
+
+## Sofle Keymap
+
+![Sofle键位图](keymap-drawer/eyelash_sofle.svg)
+
+---
+
 # Sofle
 
 - [Chinese](README.md)
@@ -23,22 +46,3 @@ https://studio.dya.cormoran.works/
   1. Added runtime debounce adjustment: new `Debounce +` / `Debounce -` key behaviors change the debounce time in 1 ms steps without reflashing and sync it to both halves.
   2. The debounce value is also exposed as a DYA Studio custom setting under **Settings → Advanced Settings → debounce → ms**.
   3. The default is now 6 ms, adjustable from 1 to 20 ms and persisted across reboots.
-
-## Debounce Adjustment
-
-The default debounce value is **6 ms** and can be adjusted from **1 to 20 ms**. **A smaller value lowers key response latency, but places higher demands on the mechanical performance of the switches**: noisy or slow switches may chatter, double-type or miss presses at very low values, in which case the debounce time should be increased; with good switches you can try 1–3 ms. The value is persisted across reboots and synced to both halves.
-
-- **With keys**: hold layer 1 (the `&mo 1` key on the bottom row of the left half, left of `SPACE` in the default layout), then use the default-layer `Ctrl` position for `Debounce -` (1 ms down) and the default-layer `Win` position for `Debounce +` (1 ms up). Values clamp at 1 ms and 20 ms. `Debounce -` and `Debounce +` also appear under the Misc category in DYA Studio's keymap editor.
-- **With DYA Studio**: connect, open Settings → expand **Advanced Settings** → expand the `debounce` section and edit `ms` (1–20 ms), then click Save in that section. Both Central and Peripheral sources are listed, and the saved value survives reboots. If `debounce` is missing, make sure the firmware includes the registered `debounce` custom subsystem and press Reload in Advanced Settings.
-- **Notes**: key presses and edits to the Central source are automatically relayed to the right half. Editing only the Peripheral source changes the right half alone and will be overwritten by the next key press or Central-source edit. After flashing firmware with the new behaviors, re-check your keymap in Studio once if you had previously saved a Studio keymap.
-
-> If your  sofle was updated before 2026/6/22, please update to the latest firmware.
->
-
-## Contact Me
-
-For 3D printed model files or any issues and malfunctions with the keyboard, please contact [380465425@qq.com](mailto:380465425@qq.com)
-
-## Sofle Keymap
-
-![Sofle键位图](keymap-drawer/eyelash_sofle.svg)
