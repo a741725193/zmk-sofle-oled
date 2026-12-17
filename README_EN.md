@@ -19,6 +19,17 @@
 The keyboard now supports key remapping via DYA STUDIO. Chinese users should contact the seller to obtain the Chinese version of the DYA STUDIO installer. This PC software offers better key remapping functionality than ZMK Studio. Website: https://studio.dya.cormoran.works/
 https://studio.dya.cormoran.works/
 
+- 2026/12/16
+  1. Added runtime debounce adjustment: new `Debounce +` / `Debounce -` key behaviors change the debounce time in 1 ms steps without reflashing and sync it to both halves.
+  2. The debounce value is also exposed as a DYA Studio custom setting under **Settings → Advanced Settings → debounce → ms**.
+  3. The default is now 6 ms, adjustable from 1 to 20 ms and persisted across reboots.
+
+## Debounce Adjustment
+
+- **With keys**: hold layer 2 (the `&mo 2` key on the bottom row of the right half, left of `RIGHT_SHIFT` in the default layout), then use the key between `sys_reset` and `bootloader` on row 4 of the left half for `Debounce -` (1 ms down) and the key to the right of `bootloader` for `Debounce +` (1 ms up). Values clamp at 1 ms and 20 ms. `Debounce -` and `Debounce +` also appear under the Misc category in DYA Studio's keymap editor.
+- **With DYA Studio**: connect, open Settings → Advanced Settings, find the `debounce` section and edit `ms`. Both Central and Peripheral sources are listed, and the saved value survives reboots.
+- **Notes**: key presses and edits to the Central source are automatically relayed to the right half. Editing only the Peripheral source changes the right half alone and will be overwritten by the next key press or Central-source edit. After flashing firmware with the new behaviors, re-check your keymap in Studio once if you had previously saved a Studio keymap.
+
 > If your  sofle was updated before 2026/6/22, please update to the latest firmware.
 >
 
