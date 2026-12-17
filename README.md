@@ -27,7 +27,7 @@
 ## 防抖调节
 
 - **按键调节**：按住层 1 切换键（默认键位图底行左半区、`SPACE` 左侧的 `&mo 1`），在底行左侧找到基础层的 `Ctrl` 和 `Win` 位置：原 `Ctrl` 位置为 `Debounce -`（减 1 ms），原 `Win` 位置为 `Debounce +`（加 1 ms）。到达 1 ms 或 20 ms 后不再变化。DYA Studio 键位编辑器的“其他/Misc”分类中也能看到 `Debounce -` 和 `Debounce +`。
-- **DYA Studio 调节**：连接后在 Settings → Advanced Settings 中找到 `debounce` 分组，修改 `ms` 的值即可；该设置同时支持 Central / Peripheral 两个来源，保存后重启仍然有效。
+- **DYA Studio 调节**：连接后在 Settings → 展开 **Advanced Settings** → 展开 `debounce` 分组，修改 `ms` 的数值（1–20 ms），然后点该分组右上角的 Save 保存；该设置支持 Central / Peripheral 两个来源，保存后重启仍然有效。如果 Advanced Settings 里看不到 `debounce`，请确认已刷入包含 `debounce` 自定义子系统注册的新固件，并尝试点 Advanced Settings 右上角的 Reload。
 - **说明**：按键调节和修改 Central 来源的值都会通过分体 relay 自动同步到右手；如果只单独修改 Peripheral 来源，则仅作用于右手，下一次按键或修改 Central 来源时会被覆盖。添加防抖按键后若之前用 Studio 保存过键位，建议在 Studio 中重新确认一次键位。
 
 >

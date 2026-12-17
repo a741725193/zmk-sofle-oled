@@ -27,6 +27,10 @@
 #include <zmk/debounce.h>
 #include <zmk/event_manager.h>
 
+#if IS_ENABLED(CONFIG_ZMK_CUSTOM_SETTINGS_STUDIO_RPC) && IS_ENABLED(CONFIG_ZMK_STUDIO_RPC)
+#include <zmk/studio/custom.h>
+#endif
+
 #if IS_ENABLED(CONFIG_ZMK_SPLIT) && IS_ENABLED(CONFIG_ZMK_SPLIT_RELAY_EVENT) &&                       \
     IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
 #include <zmk/split/central.h>
@@ -48,6 +52,31 @@ ZMK_CUSTOM_SETTING_DEFINE(
     ZMK_CUSTOM_SETTING_CONFIDENTIALITY_RPC_PUBLIC, ZMK_CUSTOM_SETTING_PERMISSION_UNSECURE,
     ZMK_CUSTOM_SETTING_PERMISSION_UNSECURE,
     ZMK_CUSTOM_SETTING_RANGE_INT32(EYELASH_DEBOUNCE_MIN_MS, EYELASH_DEBOUNCE_MAX_MS));
+
+/*
+ * The custom settings RPC handler addresses every setting by the ZMK Studio
+ * custom subsystem index whose identifier matches the setting's
+ * custom_subsystem_id. Without a registered "debounce" subsystem the setting
+ * is silently dropped from ListSettings and DYA Studio never shows it in
+ * Advanced Settings. The debounce subsystem itself has no RPC requests, so
+ * the handler only serves as a namespace registration.
+ */
+#if IS_ENABLED(CONFIG_ZMK_CUSTOM_SETTINGS_STUDIO_RPC) && IS_ENABLED(CONFIG_ZMK_STUDIO_RPC)
+static bool eyelash_debounce_rpc_handler(const zmk_custom_CallRequest *request,
+                                         pb_callback_t *encode_response) {
+    ARG_UNUSED(request);
+    ARG_UNUSED(encode_response);
+    return false;
+}
+
+static struct zmk_rpc_custom_subsystem_meta eyelash_debounce_rpc_meta = {
+    .ui_urls = NULL,
+    .ui_urls_count = 0,
+    .security = ZMK_STUDIO_RPC_HANDLER_UNSECURED,
+};
+
+ZMK_RPC_CUSTOM_SUBSYSTEM(debounce, &eyelash_debounce_rpc_meta, eyelash_debounce_rpc_handler);
+#endif
 
 static atomic_t eyelash_debounce_ms = ATOMIC_INIT(EYELASH_DEBOUNCE_DEFAULT_MS);
 

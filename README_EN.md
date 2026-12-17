@@ -27,7 +27,7 @@ https://studio.dya.cormoran.works/
 ## Debounce Adjustment
 
 - **With keys**: hold layer 1 (the `&mo 1` key on the bottom row of the left half, left of `SPACE` in the default layout), then use the default-layer `Ctrl` position for `Debounce -` (1 ms down) and the default-layer `Win` position for `Debounce +` (1 ms up). Values clamp at 1 ms and 20 ms. `Debounce -` and `Debounce +` also appear under the Misc category in DYA Studio's keymap editor.
-- **With DYA Studio**: connect, open Settings → Advanced Settings, find the `debounce` section and edit `ms`. Both Central and Peripheral sources are listed, and the saved value survives reboots.
+- **With DYA Studio**: connect, open Settings → expand **Advanced Settings** → expand the `debounce` section and edit `ms` (1–20 ms), then click Save in that section. Both Central and Peripheral sources are listed, and the saved value survives reboots. If `debounce` is missing, make sure the firmware includes the registered `debounce` custom subsystem and press Reload in Advanced Settings.
 - **Notes**: key presses and edits to the Central source are automatically relayed to the right half. Editing only the Peripheral source changes the right half alone and will be overwritten by the next key press or Central-source edit. After flashing firmware with the new behaviors, re-check your keymap in Studio once if you had previously saved a Studio keymap.
 
 > If your  sofle was updated before 2026/6/22, please update to the latest firmware.
