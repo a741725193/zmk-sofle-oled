@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Runtime-adjustable key debounce for the Eyelash Sofle.
+ * Runtime-adjustable key debounce for Eyelash keyboards.
  *
  * ZMK's stock debounce implementation takes its press/release thresholds from
  * a compile-time struct zmk_debounce_config. This file:

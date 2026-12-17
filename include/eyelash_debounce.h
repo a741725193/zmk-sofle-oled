@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Runtime-adjustable key debounce for the Eyelash Sofle.
+ * Runtime-adjustable key debounce for Eyelash keyboards.
  */
 
 #pragma once
